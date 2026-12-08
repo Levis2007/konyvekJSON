@@ -85,7 +85,6 @@ namespace konyvekJSON
             }
         }
 
-
         public MainWindow()
         {
             InitializeComponent();
@@ -93,6 +92,22 @@ namespace konyvekJSON
 
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
+
+        }
+
+        private void hozzaadas(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void torles(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
