@@ -6,35 +6,47 @@
         xmlns:local="clr-namespace:konyvekJSON"
         mc:Ignorable="d"
         Title="Könyvek" Height="700" Width="800">
-    <Grid>
+     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="200"/>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="200"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
         <StackPanel>
-            <Button Content="JSON fájl feldolgozása" Margin="5" Click="feldolgozas"/>
+            <Button Content="Adatok lekérése" Click="Adatlekeres" Margin="5"></Button>
             <Label Content="Cím:"/>
-            <TextBox x:Name="cim" Margin="10"/>
+            <TextBox x:Name="cim" Margin="5"/>
             <Label Content="Szerző/Szerzők:"/>
-            <TextBox x:Name="szerzok" Margin="10"/>
+            <TextBox x:Name="szerzok" Margin="5"/>
             <Label Content="Kiadó neve:"/>
-            <TextBox x:Name="kiadonev" Margin="10"/>
+            <TextBox x:Name="kiadoneve" Margin="5"/>
             <Label Content="Kiadás éve:"/>
-            <TextBox x:Name="kiadaseve" Margin="10"/>
+            <TextBox x:Name="kiadaseve" Margin="5"/>
             <Label Content="Ország:"/>
-            <TextBox x:Name="orszag" Margin="10"/>
+            <TextBox x:Name="orszag" Margin="5"/>
             <Label Content="Oldalszám:"/>
-            <TextBox x:Name="oldalszam" Margin="10"/>
-            <Label Content="Kategória/Kategóriák:"/>
-            <TextBox x:Name="kategoriak" Margin="10"/>
+            <TextBox x:Name="oldalszam" Margin="5"/>
+            <Label Content="Kategoria/Kategoriák:"/>
+            <TextBox x:Name="kategoriak" Margin="5"/>
             <Label Content="Ár:"/>
-            <TextBox x:Name="ar" Margin="10"/>
+            <TextBox x:Name="ar" Margin="5"/>
             <Label Content="Elkészült:"/>
-            <CheckBox x:Name="elkeszult" Margin="10"/>
-            <Button Content="Hozzáadás" Click="hozzaadas" Margin="10"/>
-            <Button Content="Törlés" Margin="10" Click="torles"/>
-            <Button Content="Módosítás" Margin="10" Click="modositas"/>
+            <CheckBox x:Name="elkeszült" Margin="5"/>
+
+
+            <Button Content="Hozzáadás" Click="hozzaadas" Margin="10"></Button>
+            <Button Content="Törlés" Click="torles" Margin="10"></Button>
+            <Button Content="Módosítás" Click="modositas" Margin="10"></Button>
         </StackPanel>
-        <DataGrid x:Name="dataGrid" Grid.Column="1" SelectionChanged="betoltes"></DataGrid>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" AutoGenerateColumns="False" SelectionChanged="betoltes">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Cím" Binding="{Binding cim}"/>
+                <DataGridTextColumn Header="Szerzők" Binding="{Binding szerzokSzoveg}"/>
+                <DataGridTextColumn Header="Kiadó" Binding="{Binding kiado}"/>
+                <DataGridTextColumn Header="Oldalszám" Binding="{Binding oldalszam}"/>
+                <DataGridTextColumn Header="Kategóriák" Binding="{Binding kategoriakSzoveg}"/>
+                <DataGridTextColumn Header="Ár" Binding="{Binding ar}"/>
+                <DataGridCheckBoxColumn Header="Elkészült" Binding="{Binding elkeszult}"/>
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </Window>
