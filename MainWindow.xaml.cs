@@ -157,13 +157,35 @@ namespace konyvekJSON
 
         private void modositas(object sender, RoutedEventArgs e)
         {
-
-
+            torles(sender, e);
+            hozzaadas(sender, e);
+            cim.Text = "";
+            szerzok.Text = "";
+            kiadoneve.Text = "";
+            kiadaseve.Text = "";
+            orszag.Text = "";
+            oldalszam.Text = "";
+            kategoriak.Text = "";
+            ar.Text = "";
+            elkeszült.IsChecked = false;
+            jsonkiiras();
         }
 
         private void betoltes(object sender, SelectionChangedEventArgs e)
         {
-
+            if (dataGrid.SelectedItem is Konyv)
+            {
+                Konyv k = (Konyv)dataGrid.SelectedItem;
+                cim.Text = k.cim;
+                szerzok.Text = string.Join(", ", k.szerzok);
+                kiadoneve.Text = k.kiado.nev;
+                kiadaseve.Text = "" + k.kiado.kiadas_ev;
+                orszag.Text = k.kiado.orszag;
+                oldalszam.Text = "" + k.oldalszam;
+                kategoriak.Text = string.Join(", ", k.kategoriak);
+                ar.Text = "" + k.ar;
+                elkeszült.IsChecked = k.elkeszult;
+            }
 
         }
     }
